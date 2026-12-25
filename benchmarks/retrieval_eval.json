@@ -1,0 +1,42 @@
+{
+  "text_only": {
+    "overall_r5": 0.9,
+    "by_type": {
+      "cross_modal": 0.9,
+      "diagram": 0.8,
+      "text": 1.0
+    }
+  },
+  "visual_pages": {
+    "overall_r5": 0.9333,
+    "by_type": {
+      "cross_modal": 0.9,
+      "diagram": 0.9,
+      "text": 1.0
+    }
+  },
+  "visual_plus_crops": {
+    "overall_r5": 0.9,
+    "by_type": {
+      "cross_modal": 1.0,
+      "diagram": 0.9,
+      "text": 0.8
+    }
+  },
+  "hybrid_pages": {
+    "overall_r5": 0.9,
+    "by_type": {
+      "cross_modal": 0.9,
+      "diagram": 0.8,
+      "text": 1.0
+    }
+  },
+  "hybrid_plus_crops": {
+    "overall_r5": 0.9667,
+    "by_type": {
+      "cross_modal": 1.0,
+      "diagram": 0.9,
+      "text": 1.0
+    }
+  }
+}

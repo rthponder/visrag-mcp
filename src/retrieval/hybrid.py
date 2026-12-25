@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -56,20 +55,33 @@ class HybridRetriever:
         query: str,
         top_k: int = 5,
         mode: Literal["text", "visual", "hybrid"] = "hybrid",
-        rrf_k: int = 60,
+        include_artifacts: bool = True,
+        text_weight: float = 1.0,
+        visual_weight: float = 1.0,
+        rrf_k: int = 5,
     ) -> list[SearchHit]:
-        text_hits = self.text_retriever.search_pages(query, top_k=top_k * 2) if mode in ("text", "hybrid") else []
-        vis_hits = self.visual_retriever.search_pages(query, top_k=top_k * 2) if mode in ("visual", "hybrid") else []
+        text_hits = (
+            self.text_retriever.search_pages(query, top_k=top_k)
+            if mode in ("text", "hybrid")
+            else []
+        )
+        vis_hits = (
+            self.visual_retriever.search_pages(
+                query, top_k=top_k, include_artifacts=include_artifacts
+            )
+            if mode in ("visual", "hybrid")
+            else []
+        )
 
         fused: dict[tuple[str, int], float] = defaultdict(float)
         snippets: dict[tuple[str, int], list[str]] = defaultdict(list)
 
         for rank, (doc_id, page_no, _score, chunks) in enumerate(text_hits, start=1):
-            fused[(doc_id, page_no)] += 1.0 / (rrf_k + rank)
+            fused[(doc_id, page_no)] += text_weight / (rrf_k + rank)
             snippets[(doc_id, page_no)] = chunks
 
         for rank, (doc_id, page_no, _score) in enumerate(vis_hits, start=1):
-            fused[(doc_id, page_no)] += 1.0 / (rrf_k + rank)
+            fused[(doc_id, page_no)] += visual_weight / (rrf_k + rank)
 
         ranked = sorted(fused.items(), key=lambda x: x[1], reverse=True)[:top_k]
         results: list[SearchHit] = []
@@ -100,7 +112,7 @@ if __name__ == "__main__":
         retriever.build_index()
         print("Built text + visual indexes.")
     else:
-        query = " ".join(sys.argv[1:]) or "What layer sits right after Multi-Head Attention in the Transformer architecture diagram?"
+        query = " ".join(sys.argv[1:]) or "What sits between Multi-Head Attention and Feed Forward in Figure 1?"
         retriever.load_index()
         for mode in ("text", "visual", "hybrid"):
             hits = retriever.search(query, top_k=3, mode=mode)  # type: ignore[arg-type]
