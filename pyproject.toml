@@ -1,0 +1,22 @@
+[project]
+name = "visrag-mcp"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "rthponder", email = "210002314+rthponder@users.noreply.github.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "docling>=2.159.2",
+    "pillow>=13.0.0",
+    "pydantic>=2.14.4",
+    "pymupdf>=2.3",
+]
+
+[project.scripts]
+visrag-mcp = "visrag_mcp:main"
+
+[build-system]
+requires = ["uv_build>=0.12.4,<0.13.0"]
+build-backend = "uv_build"

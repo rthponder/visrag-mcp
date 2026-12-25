@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/pdfs/
+data/processed/
+*.faiss
+*.db
+.DS_Store
