@@ -4,6 +4,7 @@ __pycache__/
 .env
 data/pdfs/
 data/processed/
+data/index/
 *.faiss
 *.db
 .DS_Store

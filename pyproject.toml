@@ -8,10 +8,17 @@ authors = [
 ]
 requires-python = ">=3.11"
 dependencies = [
+    "colpali-engine>=0.3.18",
     "docling>=2.159.2",
+    "mcp[cli]>=2.4.1",
+    "numpy>=2.4.6",
+    "openai>=3.76.1",
     "pillow>=13.0.0",
     "pydantic>=2.14.4",
     "pymupdf>=2.3",
+    "rank-bm25>=0.2.2",
+    "sentence-transformers>=6.3.0",
+    "torch>=2.13.0",
 ]
 
 [project.scripts]
