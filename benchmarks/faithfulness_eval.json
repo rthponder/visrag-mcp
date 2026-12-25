@@ -1,0 +1,404 @@
+{
+  "num_evaluated": 15,
+  "citation_page_accuracy": 0.8,
+  "factual_accuracy": 0.8,
+  "citation_faithfulness": 0.9333,
+  "valid_bbox_rate": 0.9286,
+  "records": [
+    {
+      "id": "q01",
+      "query_type": "text",
+      "query": "Why do the authors scale the dot-product attention by 1/sqrt(d_k)?",
+      "cited_expected_page": true,
+      "verdict": {
+        "factually_correct": true,
+        "citation_faithful": true,
+        "reason": "The answer aligns with the expected key facts and the citation supports the explanation."
+      },
+      "answer": "The authors scale the dot-product attention by 1/sqrt(d_k) to counteract the effect of the dot products growing large in magnitude, which pushes the softmax function into regions where it has extremely small gradients. This scaling helps to maintain the stability of the attention mechanism, especially for larger values of d_k.",
+      "citations": [
+        {
+          "doc_id": "attention_bdfaa68d",
+          "page_no": 4,
+          "artifact_id": "attention_bdfaa68d_p4_fig2",
+          "bbox": {
+            "x0": 0.28455759185591556,
+            "y0": 0.11836230152785177,
+            "x1": 0.3913448558134191,
+            "y1": 0.27701399061414933
+          },
+          "justification": "The text explains that the scaling factor of 1/sqrt(d_k) is used to counteract the effect of the dot products growing large in magnitude, which pushes the softmax function into regions where it has extremely small gradients."
+        }
+      ],
+      "latency_ms": 48549.7
+    },
+    {
+      "id": "q02",
+      "query_type": "text",
+      "query": "What optimizer and beta hyperparameters were used to train the Transformer?",
+      "cited_expected_page": true,
+      "verdict": {
+        "factually_correct": true,
+        "citation_faithful": true,
+        "reason": "The model answer correctly identifies the optimizer and beta hyperparameters used, and the citation supports this information."
+      },
+      "answer": "The optimizer used was Adam with \u03b21 = 0.9, \u03b22 = 0.98, and \u03f5 = 10^-9. The beta hyperparameters used were \u03b21 = 0.9 and \u03b22 = 0.98.",
+      "citations": [
+        {
+          "doc_id": "attention_bdfaa68d",
+          "page_no": 7,
+          "artifact_id": null,
+          "bbox": null,
+          "justification": "The text excerpt from page 7 states: 'We used the Adam optimizer [20] with \u03b21 = 0.9, \u03b22 = 0.98 and \u03f5 = 10-9.'"
+        }
+      ],
+      "latency_ms": 50455.0
+    },
+    {
+      "id": "q03",
+      "query_type": "diagram",
+      "query": "In Figure 1 of Attention Is All You Need, what block sits directly above Multi-Head Attention in the encoder?",
+      "cited_expected_page": true,
+      "verdict": {
+        "factually_correct": false,
+        "citation_faithful": false,
+        "reason": "The model answer contradicts the expected key facts and the citation."
+      },
+      "answer": "The block that sits directly above Multi-Head Attention in the encoder is the Feed Forward block.",
+      "citations": [
+        {
+          "doc_id": "attention_bdfaa68d",
+          "page_no": 3,
+          "artifact_id": "attention_bdfaa68d_p3_fig1",
+          "bbox": {
+            "x0": 0.3198040980918735,
+            "y0": 0.0918675624963009,
+            "x1": 0.6800464306002348,
+            "y1": 0.49759203978259153
+          },
+          "justification": "The figure shows the encoder structure with the Multi-Head Attention block directly above the Feed Forward block."
+        }
+      ],
+      "latency_ms": 42219.1
+    },
+    {
+      "id": "q04",
+      "query_type": "diagram",
+      "query": "In Figure 2 of Attention Is All You Need, what operation sits between MatMul and SoftMax inside Scaled Dot-Product Attention?",
+      "cited_expected_page": true,
+      "verdict": {
+        "factually_correct": true,
+        "citation_faithful": true,
+        "reason": "The answer correctly identifies 'Scale' as the operation between MatMul and SoftMax in Scaled Dot-Product Attention, and the citation confirms this."
+      },
+      "answer": "The operation that sits between MatMul and SoftMax inside Scaled Dot-Product Attention is Scale.",
+      "citations": [
+        {
+          "doc_id": "attention_bdfaa68d",
+          "page_no": 4,
+          "artifact_id": "attention_bdfaa68d_p4_fig2",
+          "bbox": {
+            "x0": 0.28455759185591556,
+            "y0": 0.11836230152785177,
+            "x1": 0.3913448558134191,
+            "y1": 0.27701399061414933
+          },
+          "justification": "The figure shows the flow of operations in Scaled Dot-Product Attention, where Scale is positioned between MatMul and SoftMax."
+        }
+      ],
+      "latency_ms": 42599.4
+    },
+    {
+      "id": "q05",
+      "query_type": "cross_modal",
+      "query": "In Table 2 of Attention Is All You Need, what BLEU score did Transformer (big) achieve on WMT 2014 EN-DE?",
+      "cited_expected_page": false,
+      "verdict": {
+        "factually_correct": true,
+        "citation_faithful": true,
+        "reason": "The answer matches the expected key fact and is supported by the cited table."
+      },
+      "answer": "The Transformer (big) achieved a BLEU score of 28.4 on the WMT 2014 English-to-German translation task.",
+      "citations": [
+        {
+          "doc_id": "attention_bdfaa68d",
+          "page_no": 1,
+          "artifact_id": "attention_bdfaa68d_p8_tbl2",
+          "bbox": {
+            "x0": 0.21175219965916053,
+            "y0": 0.12013839952873462,
+            "x1": 0.7877051658879698,
+            "y1": 0.30857978204284053
+          },
+          "justification": "The table in Table 2 shows the BLEU scores for the Transformer (big) model on the WMT 2014 EN-DE test, which is 28.4."
+        }
+      ],
+      "latency_ms": 47302.4
+    },
+    {
+      "id": "q06",
+      "query_type": "cross_modal",
+      "query": "In Table 1 of Attention Is All You Need, what is the complexity per layer and maximum path length for Self-Attention?",
+      "cited_expected_page": true,
+      "verdict": {
+        "factually_correct": true,
+        "citation_faithful": true,
+        "reason": "The answer matches the expected key facts and is supported by the cited table."
+      },
+      "answer": "The complexity per layer for Self-Attention is O(n\u00b2 \u00b7 d) and the maximum path length is O(1).",
+      "citations": [
+        {
+          "doc_id": "attention_bdfaa68d",
+          "page_no": 6,
+          "artifact_id": "attention_bdfaa68d_p6_tbl1",
+          "bbox": {
+            "x0": 0.19192532308740554,
+            "y0": 0.14118971969142105,
+            "x1": 0.8077718198688981,
+            "y1": 0.23651668278857915
+          },
+          "justification": "The table in the document lists the complexity per layer and maximum path length for different layer types, including Self-Attention, which is O(n\u00b2 \u00b7 d) and O(1) respectively."
+        }
+      ],
+      "latency_ms": 45371.4
+    },
+    {
+      "id": "q07",
+      "query_type": "text",
+      "query": "What is the degradation problem observed when increasing depth in plain neural networks in the ResNet paper?",
+      "cited_expected_page": false,
+      "verdict": {
+        "factually_correct": true,
+        "citation_faithful": true,
+        "reason": "The answer correctly identifies the degradation problem and cites the figure showing higher training error for the plain network."
+      },
+      "answer": "The degradation problem observed when increasing depth in plain neural networks in the ResNet paper is that the 34-layer plain net has higher training error throughout the whole training procedure, even though the solution space of the 18-layer plain network is a subspace of that of the 34-layer one. This suggests that the deep plain nets may have exponentially low convergence rates, which impact the reducing of the training error.",
+      "citations": [
+        {
+          "doc_id": "resnet_1e0651b6",
+          "page_no": 5,
+          "artifact_id": "resnet_1e0651b6_p5_fig4",
+          "bbox": {
+            "x0": 0.13866990531971252,
+            "y0": 0.3185999706538037,
+            "x1": 0.8341763564963746,
+            "y1": 0.48847529864070394
+          },
+          "justification": "The figure shows the training error of plain networks and ResNets on ImageNet, indicating that the plain network has higher training error."
+        }
+      ],
+      "latency_ms": 58898.8
+    },
+    {
+      "id": "q08",
+      "query_type": "text",
+      "query": "What initial learning rate and weight decay were used to train ResNet on ImageNet?",
+      "cited_expected_page": true,
+      "verdict": {
+        "factually_correct": true,
+        "citation_faithful": true,
+        "reason": "The answer aligns with the expected key facts and the citation supports the learning rate and weight decay values."
+      },
+      "answer": "The initial learning rate used to train ResNet on ImageNet was 0.1, and the weight decay was 0.0001.",
+      "citations": [
+        {
+          "doc_id": "resnet_1e0651b6",
+          "page_no": 4,
+          "artifact_id": "resnet_1e0651b6_p4_fig3",
+          "bbox": {
+            "x0": 0.08255006129445594,
+            "y0": 0.0960752699110243,
+            "x1": 0.46687935224545546,
+            "y1": 0.7813324591126105
+          },
+          "justification": "The text excerpt on page 4 states: 'We use SGD with a mini-batch size of 256. The learning rate starts from 0.1 and is divided by 10 when the error plateaus, and the models are trained for up to 60 \u00d7 104 iterations. We use a weight decay of 0.0001 and a momentum of 0.9.'"
+        }
+      ],
+      "latency_ms": 57182.2
+    },
+    {
+      "id": "q09",
+      "query_type": "diagram",
+      "query": "In Figure 2 of the ResNet paper, what operation combines the identity shortcut x with F(x)?",
+      "cited_expected_page": true,
+      "verdict": {
+        "factually_correct": true,
+        "citation_faithful": true,
+        "reason": "The model answer correctly identifies the operation as element-wise addition, which is supported by the citation."
+      },
+      "answer": "The operation that combines the identity shortcut x with F(x) is the element-wise addition.",
+      "citations": [
+        {
+          "doc_id": "resnet_1e0651b6",
+          "page_no": 2,
+          "artifact_id": "resnet_1e0651b6_p2_fig2",
+          "bbox": {
+            "x0": 0.1590473947961346,
+            "y0": 0.10059473249647352,
+            "x1": 0.3792504453970716,
+            "y1": 0.19426482614844737
+          },
+          "justification": "The figure and caption describe the residual learning building block, showing the shortcut connection and element-wise addition."
+        }
+      ],
+      "latency_ms": 50616.7
+    },
+    {
+      "id": "q10",
+      "query_type": "diagram",
+      "query": "In Figure 5 of the ResNet paper, what are the three convolution kernel sizes inside the bottleneck building block?",
+      "cited_expected_page": false,
+      "verdict": {
+        "factually_correct": true,
+        "citation_faithful": true,
+        "reason": "The answer matches the expected key facts and is supported by the cited table."
+      },
+      "answer": "The three convolution kernel sizes inside the bottleneck building block are 1\u00d71, 3\u00d73, and 1\u00d71.",
+      "citations": [
+        {
+          "doc_id": "resnet_1e0651b6",
+          "page_no": 7,
+          "artifact_id": "resnet_1e0651b6_p7_tbl6",
+          "bbox": {
+            "x0": 0.11987785887874029,
+            "y0": 0.797124303952612,
+            "x1": 0.4293884077882455,
+            "y1": 0.8463139389500474
+          },
+          "justification": "The table on page 7 of the document lists the architecture of the ResNet-110 model, which includes a 3-layer bottleneck block with 1\u00d71, 3\u00d73, and 1\u00d71 convolutions."
+        }
+      ],
+      "latency_ms": 55701.7
+    },
+    {
+      "id": "q11",
+      "query_type": "cross_modal",
+      "query": "In Table 1 of the ResNet paper, how many FLOPs does the 50-layer ResNet require compared to the 152-layer ResNet?",
+      "cited_expected_page": true,
+      "verdict": {
+        "factually_correct": true,
+        "citation_faithful": true,
+        "reason": "The model answer matches the expected key fact and is supported by the cited table."
+      },
+      "answer": "The 50-layer ResNet requires 3.8 billion FLOPs.",
+      "citations": [
+        {
+          "doc_id": "resnet_1e0651b6",
+          "page_no": 5,
+          "artifact_id": "resnet_1e0651b6_p5_tbl1",
+          "bbox": {
+            "x0": 0.20453444337533191,
+            "y0": 0.08879186649515171,
+            "x1": 0.7677938922557955,
+            "y1": 0.27863431217694523
+          },
+          "justification": "The table lists the FLOPs for different ResNet architectures, including the 50-layer ResNet with 3.8 billion FLOPs."
+        }
+      ],
+      "latency_ms": 55736.4
+    },
+    {
+      "id": "q12",
+      "query_type": "cross_modal",
+      "query": "In Table 3 of the ResNet paper, what is the top-1 validation error of 34-layer ResNet (B) vs 34-layer plain network?",
+      "cited_expected_page": true,
+      "verdict": {
+        "factually_correct": false,
+        "citation_faithful": true,
+        "reason": "The model answer contradicts the expected key facts and the citation."
+      },
+      "answer": "The top-1 validation error of the 34-layer ResNet (B) is 24.52%.",
+      "citations": [
+        {
+          "doc_id": "resnet_1e0651b6",
+          "page_no": 6,
+          "artifact_id": "resnet_1e0651b6_p6_tbl3",
+          "bbox": {
+            "x0": 0.1433547898834827,
+            "y0": 0.08937441700636739,
+            "x1": 0.4063196867899178,
+            "y1": 0.26395314149182253
+          },
+          "justification": "The table shows the top-1 error for ResNet-34 B as 24.52%."
+        }
+      ],
+      "latency_ms": 56627.1
+    },
+    {
+      "id": "q13",
+      "query_type": "text",
+      "query": "How are matrices A and B initialized in LoRA so that Delta W is zero at the start of training?",
+      "cited_expected_page": true,
+      "verdict": {
+        "factually_correct": true,
+        "citation_faithful": true,
+        "reason": "The model answer accurately reflects the initialization of matrices A and B in LoRA as described in the citation."
+      },
+      "answer": "In LoRA, matrices A and B are initialized such that B is set to zero and A is initialized with a random Gaussian distribution. This initialization ensures that \u2206W = BA is zero at the start of training.",
+      "citations": [
+        {
+          "doc_id": "lora_e9a0d312",
+          "page_no": 4,
+          "artifact_id": "lora_e9a0d312_p4",
+          "bbox": null,
+          "justification": "The text states, 'We use a random Gaussian initialization for A and zero for B, so \u2206W = BA is zero at the beginning of training.'"
+        }
+      ],
+      "latency_ms": 45651.2
+    },
+    {
+      "id": "q14",
+      "query_type": "text",
+      "query": "By how much does LoRA reduce trainable parameters and GPU memory on GPT-3 175B compared to full fine-tuning with Adam?",
+      "cited_expected_page": true,
+      "verdict": {
+        "factually_correct": true,
+        "citation_faithful": true,
+        "reason": "The model answer accurately reflects the expected key facts and is supported by the cited justification."
+      },
+      "answer": "LoRA reduces the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times compared to GPT-3 175B fine-tuned with Adam.",
+      "citations": [
+        {
+          "doc_id": "lora_e9a0d312",
+          "page_no": 1,
+          "artifact_id": "lora_e9a0d312_p1_fig1",
+          "bbox": {
+            "x0": 0.6352536569233813,
+            "y0": 0.6628368647411617,
+            "x1": 0.8221367730034722,
+            "y1": 0.7926497025923296
+          },
+          "justification": "The abstract states that LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times."
+        }
+      ],
+      "latency_ms": 51494.1
+    },
+    {
+      "id": "q15",
+      "query_type": "diagram",
+      "query": "In Figure 1 of the LoRA paper, how are the pretrained weights W and the trainable branch A and B combined for input x?",
+      "cited_expected_page": true,
+      "verdict": {
+        "factually_correct": false,
+        "citation_faithful": true,
+        "reason": "The model answer describes a different combination method than the expected key facts."
+      },
+      "answer": "In Figure 1 of the LoRA paper, the pretrained weights W and the trainable branch A and B are combined for input x by multiplying W0 with the same input and then adding the output vectors of W0 and \u2206W = BA coordinate-wise. This results in the modified forward pass h = W0x + \u2206Wx = W0x + BAx.",
+      "citations": [
+        {
+          "doc_id": "lora_e9a0d312",
+          "page_no": 1,
+          "artifact_id": "lora_e9a0d312_p1_fig1",
+          "bbox": {
+            "x0": 0.6352536569233813,
+            "y0": 0.6628368647411617,
+            "x1": 0.8221367730034722,
+            "y1": 0.7926497025923296
+          },
+          "justification": "The figure caption and the text excerpt describe the reparametrization of the weights and the trainable matrices A and B."
+        }
+      ],
+      "latency_ms": 52016.1
+    }
+  ]
+}
