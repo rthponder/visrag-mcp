@@ -133,7 +133,3 @@ PYTHONPATH=. uv run python eval/bench_vllm.py local_ollama 1 3
 
 - **Apple Silicon precision**: During testing on Apple Silicon (MPS), running `ColQwen2` in `bfloat16` or `float16` produced `NaN` values and caused silent ranking failures. The visual retriever automatically uses `float32` on MPS and `bfloat16` on NVIDIA CUDA GPUs, with a fail-fast `NaN` check during indexing.
 - **Scope**: This is a single-user local v1 build. It does not include multi-user authentication, web scraping, or custom model training.
-
-## Licence
-
-MIT
